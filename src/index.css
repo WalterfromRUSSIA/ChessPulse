@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:       #F6F0E3;
+  --cream-deep:  #EDE3CE;
+  --parchment:   #D9CAA8;
+  --gold:        #C4984F;
+  --gold-light:  #E2C98A;
+  --brown:       #5C3D1E;
+  --brown-dark:  #2A1806;
+  --brown-mid:   #896035;
+  --ink:         #1A0F05;
+  --ink-light:   #4A3420;
+  --ink-muted:   #7A6550;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--ink); font-family: 'Jost', sans-serif; overflow-x: hidden; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream-deep); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-11px); }
+}
+@keyframes shimmerPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes boardReveal {
+  from { opacity: 0; transform: scale(0.96) rotate(-1deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.fade-up { animation: fadeUp 0.85s cubic-bezier(0.16,1,0.3,1) both; }
+.fade-in { animation: fadeIn 1.1s ease both; }
+.board-reveal { animation: boardReveal 1s 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Jost', sans-serif; font-size: 10.5px; font-weight: 500;
+  letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 18px;
+}
+.section-eyebrow::before {
+  content: ''; display: block; width: 28px; height: 1px; background: var(--gold);
+}
+
+.gold-rule { height: 2px; width: 56px; background: linear-gradient(90deg, var(--gold), var(--gold-light) 60%, transparent); margin: 24px 0; }
+.gold-rule.center { margin: 24px auto; }
+
+.wm {
+  position: absolute; font-size: 300px; line-height: 1;
+  opacity: 0.045; pointer-events: none; user-select: none;
+  color: var(--brown-dark); z-index: 0;
+}
+
+.nav-link { position: relative; }
+.nav-link::after {
+  content: ''; position: absolute; bottom: -2px; left: 0;
+  width: 0; height: 1px; background: var(--gold); transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+
+.hover-lift { transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease; }
+.hover-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 56px rgba(30,12,0,0.13); }
+
+.news-tag {
+  display: inline-block;
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 2px;
+  background: var(--cream-deep); color: var(--gold); border: 1px solid var(--parchment);
+}
+.news-tag.featured { background: var(--gold); color: var(--brown-dark); border-color: var(--gold); }
+
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(26,15,5,0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.mobile-menu-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-menu-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(300px, 75vw);
+  z-index: 301;
+  background: var(--cream);
+  border-left: 1px solid var(--parchment);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  padding: 80px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+.mobile-menu-panel.open {
+  transform: translateX(0);
+}
+
+@media (max-width: 767px) {
+  .hide-mobile { display: none !important; }
+  .section-eyebrow { font-size: 9px !important; }
+}
+
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+}
